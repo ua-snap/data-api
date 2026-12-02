@@ -242,6 +242,13 @@ def test_tas2km_point_dawson_city(client):
     assert_json_allclose(actual_data, expected_data)
 
 
+def test_temperature_mmm_point_fairbanks(client):
+    """Tests /temperature/<lat>/<lon> at Fairbanks, AK, the form ARDAC Explorer calls."""
+    response = client.get("/temperature/64.8378/-147.7164")
+    assert response.status_code == 200
+    assert response.get_json(silent=True) is not None
+
+
 def test_temperature_jan_point_fairbanks(client):
     """Tests /temperature/jan/<lat>/<lon> at Fairbanks, AK."""
     response = client.get("/temperature/jan/64.8378/-147.7164")

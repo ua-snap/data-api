@@ -1487,10 +1487,17 @@ def get_precipitation_plate(lat, lon):
     return jsonify(pr)
 
 
-@routes.route("/<var_ep>/<lat>/<lon>")
-@routes.route("/<var_ep>/<month>/<lat>/<lon>")
-@routes.route("/<var_ep>/<lat>/<lon>/<start_year>/<end_year>")
-@routes.route("/<var_ep>/<month>/<lat>/<lon>/<start_year>/<end_year>")
+# The variable segment only matches the variables this view serves, so any other
+# word is an undefined route and gets a 404. Month-specific coverages exist only
+# for temperature. ARDAC Explorer calls /temperature/<lat>/<lon>
+# (explorer/stores/data.ts), and the taspr documentation page shows the
+# precipitation, month, and year-range forms.
+@routes.route("/<any(temperature, precipitation):var_ep>/<lat>/<lon>")
+@routes.route("/<any(temperature):var_ep>/<month>/<lat>/<lon>")
+@routes.route(
+    "/<any(temperature, precipitation):var_ep>/<lat>/<lon>/<start_year>/<end_year>"
+)
+@routes.route("/<any(temperature):var_ep>/<month>/<lat>/<lon>/<start_year>/<end_year>")
 def mmm_point_data_endpoint(
     var_ep, lat, lon, month=None, start_year=None, end_year=None, preview=None
 ):
@@ -1498,7 +1505,8 @@ def mmm_point_data_endpoint(
     specified var/lat/lon and return JSON-like dict.
 
     Args:
-        var_ep (str): variable endpoint. Either temperature or precipitation
+        var_ep (str): variable endpoint. Either temperature or precipitation;
+            only temperature is routed with a month
         month (str): jan or july
         lat (float): latitude
         lon (float): longitude
@@ -1506,7 +1514,7 @@ def mmm_point_data_endpoint(
         end_year (int): Ending year (1901-2099)
 
     Notes:
-        example request: http://localhost:5000/jan/65.0628/-146.1627
+        example request: http://localhost:5000/temperature/jan/65.0628/-146.1627
     """
 
     if month is not None:
@@ -1516,13 +1524,10 @@ def mmm_point_data_endpoint(
             cov_id = "july_min_max_mean_temp"
         else:
             return render_template("400/bad_request.html"), 400
+    elif var_ep == "precipitation":
+        cov_id = "annual_precip_totals_mm"
     else:
-        if var_ep == "precipitation":
-            cov_id = "annual_precip_totals_mm"
-        elif var_ep == "temperature":
-            cov_id = "annual_mean_temp"
-        else:
-            return render_template("400/bad_request.html"), 400
+        cov_id = "annual_mean_temp"
 
     if None not in [start_year, end_year]:
         validation = validate_year(start_year, end_year)
