@@ -499,10 +499,10 @@ def run_fetch_cmip6_indicators_point_data(lat, lon):
 
 @routes.route(
     "/indicators/base/point/<lat>/<lon>"
-)  # original route, kept for backwards compatibility
+)  # called by ARDAC Explorer (explorer/stores/data.ts, Indicator*.vue)
 @routes.route(
     "/indicators/cmip5/point/<lat>/<lon>/"
-)  # new route, matches API documentation
+)  # shown in the docs; called by Northern Climate Reports (store/indicators.js)
 def run_fetch_cmip5_indicators_point_data(lat, lon):
     """Query the NCAR 12km indicators_climatologies rasdaman coverage which contains indicators summarized over NCR time eras
 
@@ -559,10 +559,10 @@ def run_fetch_cmip5_indicators_point_data(lat, lon):
 
 @routes.route(
     "/indicators/base/area/<var_id>"
-)  # original route, kept for backwards compatibility
+)  # called by the ARDAC toolbox notebooks (toolbox/notebooks/ardac_utils.py)
 @routes.route(
     "/indicators/cmip5/area/<var_id>/"
-)  # new route, matches API documentation
+)  # shown in the docs; called by Northern Climate Reports (store/indicators.js)
 def get_cmip5_indicators_area_data(var_id):
     """Area aggregation data endpoint. Fetch data within polygon area for specified variable and return JSON-like dict.
 

@@ -1683,6 +1683,10 @@ def tas_2km_point_data_endpoint(lat, lon):
     return postprocess(point_pkg, "tas2km")
 
 
+# All three spellings are in use, and this view picks the variable from the path:
+# /temperature/point/ and /precipitation/point/ are called by ARDAC Explorer
+# (explorer/stores/data.ts) and shown in the docs and README; /taspr/point/ is
+# called by Northern Climate Reports (store/climate.js).
 @routes.route("/temperature/point/<lat>/<lon>")
 @routes.route("/precipitation/point/<lat>/<lon>")
 @routes.route("/taspr/point/<lat>/<lon>")
@@ -1754,6 +1758,10 @@ def point_data_endpoint(lat, lon):
     return postprocess(point_pkg, "taspr")
 
 
+# All three spellings are in use, and this view picks the variable from the path:
+# /taspr/area/ is called by Northern Climate Reports (store/climate.js);
+# /temperature/area/ and /precipitation/area/ are shown in the docs and called by
+# the ARDAC toolbox notebooks (toolbox/notebooks/ardac_utils.py).
 @routes.route("/temperature/area/<var_id>")
 @routes.route("/precipitation/area/<var_id>")
 @routes.route("/taspr/area/<var_id>")
