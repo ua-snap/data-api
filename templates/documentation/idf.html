@@ -1,0 +1,191 @@
+{% extends 'base.html' %} {% block content %}
+<h2>Next-Generation Intensity-Duration-Frequency (NG-IDF) Curves</h2>
+
+<p>
+  This service returns next-generation intensity-duration-frequency (NG-IDF)
+  curves and conventional precipitation IDF curves for 565 Alaska places.
+  NG-IDF curves describe extremes of <em>water reaching the ground</em>
+  (rainfall plus snowmelt), which can exceed rainfall alone where snowmelt
+  drives floods. Precipitation IDF curves describe precipitation only.
+</p>
+
+<p>
+  Curves follow the method of the NG-IDF web application by Hongxiang Yan
+  (Pacific Northwest National Laboratory,
+  <a href="https://github.com/hydro-yan/NG_IDF_AWS" target="_blank"
+    >NG_IDF_AWS</a
+  >): DHSVM simulates each place for each forcing dataset, annual maxima are
+  taken for 1- to 72-hour durations, and a Gumbel distribution is fitted to
+  them by L-moments. Each curve is computed from its stored fit (location
+  &xi;, scale &alpha; and the number of years fitted), with a 90% confidence
+  interval from the app's parametric bootstrap.
+</p>
+
+<p>
+  <strong>These data are provisional</strong> and will be updated when the
+  soil-temperature version of the model is released.
+</p>
+
+<h3>Service endpoints</h3>
+
+<h4>Place query</h4>
+
+<p>
+  Query all curves for an Alaska place by its SNAP place ID. Add
+  <code>?format=csv</code> to download the curves as a CSV file.
+</p>
+
+<table class="endpoints">
+  <thead>
+    <tr>
+      <th class="endpoint-label">Endpoint</th>
+      <th class="endpoint-url">Example URL</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>NG-IDF and precipitation IDF curves for Fairbanks</td>
+      <td><a href="/idf/AK124">/idf/AK124</a></td>
+    </tr>
+    <tr>
+      <td>CSV of the same curves</td>
+      <td><a href="/idf/AK124?format=csv">/idf/AK124?format=csv</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Output</h3>
+
+<p>
+  Depths are in millimeters over the duration (divide by 25.4 for inches).
+  Curves are given at return periods of 2, 5, 10, 25, 50, 100 and 500 years
+  (annual exceedance probabilities of 50% to 0.2%).
+</p>
+
+<pre>
+{
+  "place_id": "AK124",
+  "units": "mm",
+  "return_periods": [2, 5, 10, 25, 50, 100, 500],
+  "durations_hours": [1, 3, 6, 12, 24, 48, 72],
+  "ci_level_percent": 90.0,
+  "variables": {
+    "precipitation": "PREC-IDF: precipitation",
+    "ng": "NG-IDF: next-generation (rain + snowmelt reaching the ground, W_veg)"
+  },
+  "datasets": {
+    &lt;dataset key&gt;: {
+      "label": &lt;display label&gt;,
+      "water_years_fitted": &lt;e.g. "1991-2021"&gt;,
+      "description": &lt;forcing dataset description&gt;
+    },
+    ...
+  },
+  "source": { "coverage": "ngidf_places_fit", "date_created": ..., "status": "provisional", ... },
+  "data": {
+    &lt;variable: "ng" or "precipitation"&gt;: {
+      &lt;duration: "1h" ... "72h"&gt;: {
+        &lt;dataset key, e.g. "wrf_historical"&gt;: {
+          "xi": &lt;Gumbel location, mm&gt;,
+          "alpha": &lt;Gumbel scale, mm&gt;,
+          "n_fit": &lt;number of annual maxima fitted&gt;,
+          "return_periods": {
+            &lt;return period, years&gt;: {
+              "depth": &lt;depth, mm&gt;,
+              "ci_lower": &lt;lower bound of the 90% CI, mm&gt;,
+              "ci_upper": &lt;upper bound of the 90% CI, mm&gt;
+            },
+            ...
+          }
+        },
+        &lt;ensemble mean dataset key, e.g. "cesm_future_ensemble_mean"&gt;: {
+          "xi": ..., "alpha": ...,
+          "return_periods": {
+            &lt;return period, years&gt;: {
+              "depth": &lt;ensemble mean depth, mm&gt;,
+              "member_min": &lt;lowest member curve, mm&gt;,
+              "member_max": &lt;highest member curve, mm&gt;
+            },
+            ...
+          }
+        },
+        ...
+      }
+    }
+  }
+}
+</pre>
+
+<h3>Forcing datasets</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Dataset keys</th>
+      <th>Forcing</th>
+      <th>Water years fitted</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>daymet_historical</code></td>
+      <td>Daymet 1 km daily (24, 48 and 72 hours only)</td>
+      <td>1991&ndash;2021</td>
+    </tr>
+    <tr>
+      <td><code>wrf_historical</code></td>
+      <td>WRF 4 km hourly, ERA5-driven</td>
+      <td>1991&ndash;2021</td>
+    </tr>
+    <tr>
+      <td><code>wrf_medium</code>, <code>wrf_high</code></td>
+      <td>WRF 4 km hourly, pseudo-global-warming, medium and high</td>
+      <td>2035&ndash;2065</td>
+    </tr>
+    <tr>
+      <td>
+        <code>cesm_historical_le2</code> &hellip; <code>_le9</code>,
+        <code>cesm_historical_ensemble_mean</code>
+      </td>
+      <td>WRF 4 km driven by CESM2-LE members 2, 4, 7, 9, historical</td>
+      <td>1991&ndash;2021</td>
+    </tr>
+    <tr>
+      <td>
+        <code>cesm_future_le2</code> &hellip; <code>_le9</code>,
+        <code>cesm_future_ensemble_mean</code>
+      </td>
+      <td>The same members, future</td>
+      <td>2035&ndash;2065</td>
+    </tr>
+    <tr>
+      <td><code>cesm_historical_*_near_term</code></td>
+      <td>Historical near-term window</td>
+      <td>2007&ndash;2021</td>
+    </tr>
+    <tr>
+      <td><code>cesm_future_*_near_term</code></td>
+      <td>Future near-term window</td>
+      <td>2035&ndash;2049</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>
+  Ensemble means have no confidence interval; <code>member_min</code> and
+  <code>member_max</code> give the range of the four member curves instead.
+  Durations or datasets without data for a place are omitted, and places
+  without any curves return a 404.
+</p>
+
+<h3>Source data</h3>
+
+<p>
+  Curves are computed from the Rasdaman coverage
+  <code>ngidf_places_fit</code>. Curation code and full method notes are in the
+  <a href="https://github.com/ua-snap/ng-idf_curation" target="_blank"
+    >ng-idf_curation repository</a
+  >.
+</p>
+
+{% endblock %}

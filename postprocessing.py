@@ -38,6 +38,7 @@ nodata_mappings = {
     "heating_degree_days_Fdays_all": nodata_values["default"],
     "hydrology": nodata_values["hydrology"],
     "hydrology_mmm": nodata_values["hydrology"],
+    "idf": nodata_values["default"],
     "landfast_sea_ice": nodata_values["landfast_sea_ice"],
     "ncar12km_indicators": nodata_values["ncar12km_indicators"],
     "permafrost": nodata_values["permafrost"],

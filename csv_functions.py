@@ -123,6 +123,8 @@ def create_csv(
         properties = conus_hydrology_csv(data, filename_prefix, source_metadata)
     elif endpoint == "arctic_hydrology":
         properties = arctic_hydrology_csv(data, filename_prefix, source_metadata)
+    elif endpoint == "idf":
+        properties = idf_csv(data)
 
     else:
         return render_template("500/server_error.html"), 500
@@ -1695,4 +1697,62 @@ def arctic_hydrology_csv(data, filename_prefix, source_metadata):
         "fieldnames": fieldnames,
         "metadata": metadata,
         "filename_data_name": "calculated",
+    }
+
+
+def idf_csv(data):
+    """CSV of the NG-IDF and precipitation IDF curves for one place.
+
+    One row per variable, duration, dataset and return period. CI columns are
+    empty for ensemble means, which carry the member range instead.
+    """
+    value_fields = ["depth", "ci_lower", "ci_upper", "member_min", "member_max"]
+    fieldnames = [
+        "variable",
+        "duration_hours",
+        "dataset",
+        "return_period_years",
+        "annual_exceedance_probability_percent",
+    ] + [f"{v}_mm" for v in value_fields] + ["xi_mm", "alpha_mm", "n_fit"]
+
+    csv_dicts = []
+    for variable, by_duration in data["data"].items():
+        for duration, by_dataset in by_duration.items():
+            for dataset, curve in by_dataset.items():
+                for period, point in curve["return_periods"].items():
+                    row = {
+                        "variable": variable,
+                        "duration_hours": duration.rstrip("h"),
+                        "dataset": dataset,
+                        "return_period_years": period,
+                        "annual_exceedance_probability_percent": round(
+                            100 / float(period), 2
+                        ),
+                        "xi_mm": curve.get("xi"),
+                        "alpha_mm": curve.get("alpha"),
+                        "n_fit": curve.get("n_fit"),
+                    }
+                    for v in value_fields:
+                        row[f"{v}_mm"] = point.get(v)
+                    csv_dicts.append(row)
+
+    ci_level = data.get("ci_level_percent", 90)
+    metadata = (
+        "# NG-IDF (rain plus snowmelt reaching the ground) and precipitation IDF curves, "
+        "provisional\n"
+        "# variable: ng = NG-IDF (W_veg), precipitation = precipitation IDF\n"
+        "# depth_mm is the depth over the duration from a Gumbel L-moment fit: "
+        "depth = xi - alpha * ln(-ln(1 - 1/T))\n"
+        f"# ci_lower_mm and ci_upper_mm are the {ci_level:g}% confidence interval of the fit\n"
+        "# member_min_mm and member_max_mm are the range of the CESM2-LE member curves "
+        "behind an ensemble mean\n"
+        "# Source: SNAP Rasdaman coverage ngidf_places_fit, method of the NG-IDF app by "
+        "H. Yan (PNNL), https://github.com/hydro-yan/NG_IDF_AWS\n"
+    )
+
+    return {
+        "csv_dicts": csv_dicts,
+        "fieldnames": fieldnames,
+        "metadata": metadata,
+        "filename_data_name": "NG-IDF Curves",
     }

@@ -51,6 +51,7 @@ def get_service_categories():
         ("Hydrology", "/hydrology"),
         ("Landfast Sea Ice", "/landfastice"),
         ("Landslide Risk", "/landslide"),
+        ("Next-Generation IDF Curves (NG-IDF)", "/idf"),
         ("Permafrost", "/permafrost"),
         # ("Physical and Administrative Boundary Polygons", "/boundary"),
         # ("Ecoregions", "/ecoregions"),
