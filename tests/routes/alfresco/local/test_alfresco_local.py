@@ -44,14 +44,14 @@ def test_alfresco_veg_type_local(client):
 def test_alfresco_flammability_invalid_local_str(client):
     """Tests the /alfresco/flammability/local/<lat>/<lon> endpoint to ensure that a 400 error is returned for a string input."""
     # Get the actual response from the endpoint
-    response = client.get("/alfresco/flammability/local/foobar")
+    response = client.get("/alfresco/flammability/local/foo/bar")
     assert response.status_code == 400
 
 
 def test_alfresco_veg_type_invalid_local_str(client):
     """Tests the /alfresco/veg_type/local/<lat>/<lon> endpoint to ensure that a 400 error is returned for a string input."""
     # Get the actual response from the endpoint
-    response = client.get("/alfresco/veg_type/local/foobar")
+    response = client.get("/alfresco/veg_type/local/foo/bar")
     assert response.status_code == 400
 
 
