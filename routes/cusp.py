@@ -149,7 +149,6 @@ def add_cusp_quality_flag_definitions(
 
 
 @routes.route("/cusp/")
-@routes.route("/cusp/point/")
 def cusp_about():
     """Render CUSP endpoint documentation."""
     return render_template("documentation/cusp.html")

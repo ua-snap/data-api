@@ -35,3 +35,77 @@ def test_catch_all_rejects_unserved_variables(client, url):
 def test_retired_data_synonyms_return_404(client, url):
     """Data spellings no app or documentation uses are no longer routed."""
     assert client.get(url).status_code == 404
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "/alfresco/area/",
+        "/alfresco/local/",
+        "/alfresco/flammability/",
+        "/alfresco/flammability/point/",
+        "/alfresco/veg_type/local/",
+        "/beetles/point/",
+        "/beetles/area/",
+        "/boundary/area/",
+        "/cusp/point/",
+        "/degree_days/heating/",
+        "/degree_days/below_zero/",
+        "/degree_days/freezing_index/",
+        "/degree_days/thawing_index/",
+        "/elevation/point/",
+        "/elevation/area/",
+        "/era5wrf/point/",
+        "/fire/point/",
+        "/hydrology/point/",
+        "/landfastice/point/",
+        "/permafrost/point/",
+        "/seaice/point/",
+        "/temperature_anomalies/point/",
+        "/taspr/point/",
+        "/taspr/area/",
+        "/temperature/",
+        "/temperature/point/",
+        "/precipitation/",
+        "/precipitation/area/",
+        "/wet_days_per_year/point",
+        "/mmm/wet_days_per_year/",
+        "/mmm/wet_days_per_year/point",
+    ],
+)
+def test_retired_documentation_aliases_return_404(client, url):
+    """Documentation pages answer only at their base URL."""
+    assert client.get(url).status_code == 404
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "/alfresco/",
+        "/beetles/",
+        "/boundary/",
+        "/cusp/",
+        "/degree_days/",
+        "/elevation/",
+        "/era5wrf/",
+        "/fire/",
+        "/hydrology/",
+        "/landfastice/",
+        "/permafrost/",
+        "/seaice/",
+        "/taspr/",
+        "/temperature_anomalies/",
+        "/wet_days_per_year/",
+    ],
+)
+def test_documentation_base_urls_render(client, url):
+    """Each documentation page still renders at its base URL."""
+    assert client.get(url).status_code == 200
+
+
+def test_degree_days_data_route_survives_alias_removal(client):
+    """Removing the /degree_days/heating/ doc alias leaves the heating data route in place."""
+    adapter = client.application.url_map.bind("localhost")
+    endpoint, args = adapter.match("/degree_days/heating/64.8/-147.7")
+    assert endpoint == "routes.run_fetch_dd_point_data"
+    assert args["var_ep"] == "heating"

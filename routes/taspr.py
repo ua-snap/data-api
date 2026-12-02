@@ -1363,17 +1363,9 @@ def run_fetch_proj_precip_point_data(lat, lon, csv=False):
 
 
 @routes.route("/taspr/")
-@routes.route("/temperature/")
 @routes.route("/temperature/abstract/")
-@routes.route("/precipitation/")
 @routes.route("/precipitation/abstract/")
 @routes.route("/taspr/abstract/")
-@routes.route("/taspr/point/")
-@routes.route("/temperature/point/")
-@routes.route("/precipitation/point/")
-@routes.route("/taspr/area/")
-@routes.route("/temperature/area/")
-@routes.route("/precipitation/area/")
 def about():
     return render_template("documentation/taspr.html")
 

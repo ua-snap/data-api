@@ -190,16 +190,6 @@ def remove_invalid_dim_combos(var_ep, results):
 
 @routes.route("/alfresco/")
 @routes.route("/alfresco/abstract/")
-@routes.route("/alfresco/flammability/")
-@routes.route("/alfresco/veg_type/")
-@routes.route("/alfresco/flammability/point/")
-@routes.route("/alfresco/veg_type/point/")
-@routes.route("/alfresco/flammability/area/")
-@routes.route("/alfresco/veg_type/area/")
-@routes.route("/alfresco/area/")
-@routes.route("/alfresco/flammability/local/")
-@routes.route("/alfresco/veg_type/local/")
-@routes.route("/alfresco/local/")
 def alfresco_about():
     return render_template("documentation/alfresco.html")
 
