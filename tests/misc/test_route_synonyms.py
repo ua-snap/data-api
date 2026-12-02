@@ -22,3 +22,16 @@ import pytest
 def test_catch_all_rejects_unserved_variables(client, url):
     """Only temperature and precipitation reach the catch-all, and only temperature with a month."""
     assert client.get(url).status_code == 404
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "/eds/hydrology/64.8/-147.7",
+        "/mmm/wet_days_per_year/all/point/64.8/-147.7",
+        "/mmm/wet_days_per_year/all/point/64.8/-147.7/2000/2010",
+    ],
+)
+def test_retired_data_synonyms_return_404(client, url):
+    """Data spellings no app or documentation uses are no longer routed."""
+    assert client.get(url).status_code == 404
