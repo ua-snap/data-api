@@ -27,6 +27,24 @@ def test_catch_all_rejects_unserved_variables(client, url):
 @pytest.mark.parametrize(
     "url",
     [
+        "/temperature/64.8/-147.7",
+        "/precipitation/64.8/-147.7",
+        "/temperature/64.8/-147.7/2000/2010",
+        "/precipitation/64.8/-147.7/2000/2010",
+        "/temperature/jan/64.8/-147.7",
+        "/temperature/july/64.8/-147.7/2000/2010",
+    ],
+)
+def test_catch_all_still_routes_served_variables(client, url):
+    """The served catch-all forms keep reaching the catch-all view."""
+    adapter = client.application.url_map.bind("localhost")
+    endpoint, _ = adapter.match(url)
+    assert endpoint == "routes.mmm_point_data_endpoint"
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
         "/eds/hydrology/64.8/-147.7",
         "/mmm/wet_days_per_year/all/point/64.8/-147.7",
         "/mmm/wet_days_per_year/all/point/64.8/-147.7/2000/2010",
