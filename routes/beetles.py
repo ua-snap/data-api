@@ -193,7 +193,6 @@ def run_aggregate_var_polygon(poly_id):
 
 
 @routes.route("/beetles/")
-@routes.route("/beetles/abstract/")
 def about_beetles():
     return render_template("documentation/beetles.html")
 

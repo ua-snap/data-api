@@ -107,7 +107,6 @@ def package_landcover(landcover_resp):
 
 
 @routes.route("/fire/")
-@routes.route("/fire/abstract/")
 def fire_about():
     return render_template("documentation/fire.html")
 

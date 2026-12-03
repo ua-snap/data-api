@@ -50,7 +50,6 @@ def package_astergdem(astergdem_resp):
 
 
 @routes.route("/elevation/")
-@routes.route("/elevation/abstract/")
 def elevation_about():
     return render_template("documentation/elevation.html")
 

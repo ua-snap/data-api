@@ -83,7 +83,6 @@ def package_era5wrf_point_data(data_dict, coverage_meta):
 
 
 @routes.route("/era5wrf/")
-@routes.route("/era5wrf/abstract/")
 def era5wrf_about():
     return render_template("documentation/era5wrf.html")
 

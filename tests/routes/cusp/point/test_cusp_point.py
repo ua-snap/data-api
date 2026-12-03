@@ -24,9 +24,10 @@ def test_cusp_point_attu(client: FlaskClient) -> None:
 
 
 def test_cusp_point_dawson_city(client: FlaskClient) -> None:
-    """Return no data near Dawson City, Yukon."""
+    """Return parseable JSON for Yukon observations near Dawson City."""
     response = client.get("/cusp/point/64.0625/-139.431")
-    assert response.status_code == 404
+    assert response.status_code == 200
+    assert response.get_json(silent=True) is not None
 
 
 def test_cusp_point_csv(client: FlaskClient) -> None:
