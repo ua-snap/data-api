@@ -98,7 +98,6 @@ def package_temperature_anomalies_data(point_data_list, cov_id):
 
 
 @routes.route("/temperature_anomalies/")
-@routes.route("/temperature_anomalies/point/")
 def about_temperature_anomalies():
     return render_template("documentation/temperature_anomalies.html")
 

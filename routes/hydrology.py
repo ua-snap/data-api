@@ -355,7 +355,6 @@ def run_fetch_hydrology_point_data_mmm(lat, lon, summarize=None):
 
 
 @routes.route("/hydrology/")
-@routes.route("/hydrology/point/")
 def hydro_about():
     return render_template("documentation/hydrology.html")
 
@@ -435,7 +434,6 @@ def run_get_hydrology_point_data(lat, lon, summarize=None, preview=None):
                 return render_template("500/server_error.html"), 500
 
 
-@routes.route("/eds/hydrology/<lat>/<lon>")
 @routes.route("/eds/hydrology/point/<lat>/<lon>")
 def eds_hydrology_data(lat, lon):
     hydrology = dict()

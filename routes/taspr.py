@@ -1363,14 +1363,6 @@ def run_fetch_proj_precip_point_data(lat, lon, csv=False):
 
 
 @routes.route("/taspr/")
-@routes.route("/temperature/")
-@routes.route("/precipitation/")
-@routes.route("/taspr/point/")
-@routes.route("/temperature/point/")
-@routes.route("/precipitation/point/")
-@routes.route("/taspr/area/")
-@routes.route("/temperature/area/")
-@routes.route("/precipitation/area/")
 def about():
     return render_template("documentation/taspr.html")
 
@@ -1484,10 +1476,17 @@ def get_precipitation_plate(lat, lon):
     return jsonify(pr)
 
 
-@routes.route("/<var_ep>/<lat>/<lon>")
-@routes.route("/<var_ep>/<month>/<lat>/<lon>")
-@routes.route("/<var_ep>/<lat>/<lon>/<start_year>/<end_year>")
-@routes.route("/<var_ep>/<month>/<lat>/<lon>/<start_year>/<end_year>")
+# The variable segment only matches the variables this view serves, so any other
+# word is an undefined route and gets a 404. Month-specific coverages exist only
+# for temperature. ARDAC Explorer calls /temperature/<lat>/<lon>
+# (explorer/stores/data.ts), and the taspr documentation page shows the
+# precipitation, month, and year-range forms.
+@routes.route("/<any(temperature, precipitation):var_ep>/<lat>/<lon>")
+@routes.route("/<any(temperature):var_ep>/<month>/<lat>/<lon>")
+@routes.route(
+    "/<any(temperature, precipitation):var_ep>/<lat>/<lon>/<start_year>/<end_year>"
+)
+@routes.route("/<any(temperature):var_ep>/<month>/<lat>/<lon>/<start_year>/<end_year>")
 def mmm_point_data_endpoint(
     var_ep, lat, lon, month=None, start_year=None, end_year=None, preview=None
 ):
@@ -1495,7 +1494,8 @@ def mmm_point_data_endpoint(
     specified var/lat/lon and return JSON-like dict.
 
     Args:
-        var_ep (str): variable endpoint. Either temperature or precipitation
+        var_ep (str): variable endpoint. Either temperature or precipitation;
+            only temperature is routed with a month
         month (str): jan or july
         lat (float): latitude
         lon (float): longitude
@@ -1503,7 +1503,7 @@ def mmm_point_data_endpoint(
         end_year (int): Ending year (1901-2099)
 
     Notes:
-        example request: http://localhost:5000/jan/65.0628/-146.1627
+        example request: http://localhost:5000/temperature/jan/65.0628/-146.1627
     """
 
     if month is not None:
@@ -1513,13 +1513,10 @@ def mmm_point_data_endpoint(
             cov_id = "july_min_max_mean_temp"
         else:
             return render_template("400/bad_request.html"), 400
+    elif var_ep == "precipitation":
+        cov_id = "annual_precip_totals_mm"
     else:
-        if var_ep == "precipitation":
-            cov_id = "annual_precip_totals_mm"
-        elif var_ep == "temperature":
-            cov_id = "annual_mean_temp"
-        else:
-            return render_template("400/bad_request.html"), 400
+        cov_id = "annual_mean_temp"
 
     if None not in [start_year, end_year]:
         validation = validate_year(start_year, end_year)
@@ -1683,6 +1680,10 @@ def tas_2km_point_data_endpoint(lat, lon):
     return postprocess(point_pkg, "tas2km")
 
 
+# All three spellings are in use, and this view picks the variable from the path:
+# /temperature/point/ and /precipitation/point/ are called by ARDAC Explorer
+# (explorer/stores/data.ts) and shown in the docs and README; /taspr/point/ is
+# called by Northern Climate Reports (store/climate.js).
 @routes.route("/temperature/point/<lat>/<lon>")
 @routes.route("/precipitation/point/<lat>/<lon>")
 @routes.route("/taspr/point/<lat>/<lon>")
@@ -1754,6 +1755,10 @@ def point_data_endpoint(lat, lon):
     return postprocess(point_pkg, "taspr")
 
 
+# All three spellings are in use, and this view picks the variable from the path:
+# /taspr/area/ is called by Northern Climate Reports (store/climate.js);
+# /temperature/area/ and /precipitation/area/ are shown in the docs and called by
+# the ARDAC toolbox notebooks (toolbox/notebooks/ardac_utils.py).
 @routes.route("/temperature/area/<var_id>")
 @routes.route("/precipitation/area/<var_id>")
 @routes.route("/taspr/area/<var_id>")

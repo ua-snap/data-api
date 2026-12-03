@@ -273,19 +273,13 @@ async def fetch_wet_days_per_year_point_data(x, y, horp, start_year, end_year):
     return point_data_list
 
 
-# CP: consider if routing synonyms (top-level and mmm-nested) make sense for this endpoint. another alternative could be /precip_inidcators/wet_days_per_year...
 @routes.route("/wet_days_per_year/")
-@routes.route("/mmm/wet_days_per_year/")
-@routes.route("/mmm/wet_days_per_year/point")
-@routes.route("/wet_days_per_year/point")
 def wet_days_per_year_about():
     return render_template("/documentation/wet_days_per_year.html")
 
 
 @routes.route("/wet_days_per_year/<horp>/point/<lat>/<lon>")
 @routes.route("/wet_days_per_year/<horp>/point/<lat>/<lon>/<start_year>/<end_year>")
-@routes.route("/mmm/wet_days_per_year/<horp>/point/<lat>/<lon>")
-@routes.route("/mmm/wet_days_per_year/<horp>/point/<lat>/<lon>/<start_year>/<end_year>")
 def run_fetch_wet_days_per_year_point_data(
     lat, lon, horp, start_year=None, end_year=None
 ):
@@ -303,7 +297,7 @@ def run_fetch_wet_days_per_year_point_data(
         JSON-like dict of requested degree days data
 
     Notes:
-        example request: http://localhost:5000/mmm/wet_days_per_year/all/65/-147
+        example request: http://localhost:5000/wet_days_per_year/all/point/65/-147
     """
     validation = validate_latlon(lat, lon, ["wet_days_per_year"])
     if validation == 400:

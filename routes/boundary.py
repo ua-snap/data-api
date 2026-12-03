@@ -15,7 +15,6 @@ boundary_api = Blueprint("boundary_api", __name__)
 
 
 @routes.route("/boundary/")
-@routes.route("/boundary/area/")
 def boundary_about():
     return render_template("documentation/boundary.html")
 
