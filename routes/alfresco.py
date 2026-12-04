@@ -239,8 +239,8 @@ def run_fetch_alf_local_data(var_ep, lat, lon):
         huc12_pkg = nullify_and_prune(huc12_pkg, var_ep)
         if huc12_pkg in [{}, None, 0]:
             return render_template("404/no_data.html"), 404
-        # return CSV with lat/lon info since HUC12 names not handled
-        return create_csv(huc12_pkg, var_ep, huc_id, lat, lon)
+        # the data is a summary of the HUC-12 containing the requested point
+        return create_csv(huc12_pkg, var_ep, huc_id, lat, lon, huc12_point=True)
 
     huc12_pkg["huc_id"] = huc_id
     huc12_pkg["boundary_url"] = f"https://earthmaps.io/boundary/area/{huc_id}"

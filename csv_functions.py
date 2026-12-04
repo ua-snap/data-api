@@ -52,6 +52,7 @@ def create_csv(
     vars=None,
     start_year=None,
     end_year=None,
+    huc12_point=False,
 ):
     """Create a CSV for any supported data set
     Args:
@@ -65,6 +66,8 @@ def create_csv(
         vars: optional list of variables to include in CSV
         start_year: optional start year for CSV
         end_year: optional end year for CSV
+        huc12_point: set when the data is summarized over the HUC-12 (place_id)
+            containing the requested lat/lon, so the metadata says so
     Returns:
         CSV Response
     """
@@ -79,7 +82,14 @@ def create_csv(
 
     if not endpoint.startswith("places_"):
         metadata = csv_metadata(
-            place_name, place_id, place_type, lat, lon, start_year, end_year
+            place_name,
+            place_id,
+            place_type,
+            lat,
+            lon,
+            start_year,
+            end_year,
+            huc12_point,
         )
     else:
         metadata = ""
@@ -192,6 +202,7 @@ def csv_metadata(
     lon=None,
     start_year=None,
     end_year=None,
+    huc12_point=False,
 ):
     """
     Creates metadata string to add to beginning of CSV file.
@@ -204,16 +215,26 @@ def csv_metadata(
         lon: longitude for points or None for polygons
         start_year: optional start year for CSV
         end_year: optional end year for CSV
+        huc12_point: set when the data is summarized over the HUC-12 (place_id)
+            containing the requested lat/lon
 
     Returns:
         Multiline metadata string
     """
     metadata = "# Location: "
-    if place_name is None and lat is not None and lon is not None:
+    if huc12_point:
+        metadata += place_name + " (HUC-12 " + place_id + ")\n"
+        community_name, _ = place_name_and_type(request.args.get("community"))
+        metadata += "# Requested point: "
+        if community_name is not None:
+            metadata += community_name + " (" + lat + " " + lon + ")\n"
+        else:
+            metadata += lat + " " + lon + "\n"
+        metadata += (
+            "# Values are averaged over the HUC-12 containing the requested point\n"
+        )
+    elif place_name is None and lat is not None and lon is not None:
         metadata += lat + " " + lon + "\n"
-        # if lat and lon and type huc12, then it's a local / point-to-huc query
-        if place_type == "huc12":
-            metadata += "# Corresponding HUC12 code: " + place_id + "\n"
     elif place_name is None and lat is None and lon is None:
         metadata += (
             "All communities Alaska\n"  # this covers the demographic request for "all"
