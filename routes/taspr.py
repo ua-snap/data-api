@@ -26,7 +26,7 @@ from fetch_data import (
     get_all_possible_dimension_combinations,
 )
 from luts import DATA_ERRORS, FETCH_ERRORS, POLY_AGGREGATION_ERRORS
-from zonal_stats import interpolate_and_compute_zonal_stats
+from zonal_stats import compute_zonal_stats_weighted
 from validate_request import (
     validate_latlon,
     project_latlon,
@@ -1220,9 +1220,6 @@ def run_aggregate_var_polygon(var_ep, poly_id):
                         for scenario in aggr_results[era][season][model]:
                             aggr_results[era][season][model][scenario] = {varname: {}}
 
-        # CRU only needs mean, projected needs min/max too
-        compute_full_stats = not cru
-
         # Creates list of dictionaries containing all combinations of
         # dimension names and unique coordinate values
         dim_combinations = [
@@ -1230,7 +1227,7 @@ def run_aggregate_var_polygon(var_ep, poly_id):
             for coords in iter_coords
         ]
 
-        results = interpolate_and_compute_zonal_stats(
+        results = compute_zonal_stats_weighted(
             polygon,
             ds,
             "EPSG:3338",
@@ -1238,7 +1235,7 @@ def run_aggregate_var_polygon(var_ep, poly_id):
             var_name=bandname,
             x_dim="X",
             y_dim="Y",
-            compute_full_stats=compute_full_stats,
+            stats=("mean",),
         )
 
         for (combo_dict, combo_zonal_stats_dict), dim_combo in zip(results, dim_combos):
@@ -1278,18 +1275,9 @@ def run_aggregate_var_polygon(var_ep, poly_id):
                 ][dim_combo[1]] = result
 
             else:
-                mean = round(combo_zonal_stats_dict["mean"], d)
-                min = round(combo_zonal_stats_dict["min"], d)
-                max = round(combo_zonal_stats_dict["max"], d)
-
-                result = mean  # default to mean for projected data
-
-                # option to return min/mean/max for projected data
-                # result = {
-                #     "mean": mean,
-                #     "min": min,
-                #     "max": max,
-                # }
+                # projected data reports the zonal mean; zonal min/max can be requested
+                # from compute_zonal_stats_weighted if they are ever needed here
+                result = round(combo_zonal_stats_dict["mean"], d)
 
                 # populate the dict with results
                 # need to skip a dimension in the combo for the 4th dataset

@@ -13,7 +13,7 @@ from fetch_data import (
     get_poly,
 )
 from luts import DATA_ERRORS, FETCH_ERRORS, GET_POLY_ERRORS
-from zonal_stats import interpolate_and_compute_zonal_stats
+from zonal_stats import compute_zonal_stats_weighted
 from validate_request import (
     validate_latlon,
     validate_var_id,
@@ -118,30 +118,27 @@ def run_area_fetch_all_elevation(var_id):
     url = generate_wcs_query_url(request_str, GS_BASE_URL)
     # get the geotiff as a dataset, bands will be order: min, max, and mean
     da = rioxarray.open_rasterio(asyncio.run(fetch_bbox_geotiff_from_gs([url])))
-    ds = da.to_dataset(dim="band").rename({1: "min", 2: "max", 3: "mean"})
+    band_names = {1: "min", 2: "max", 3: "mean"}
 
-    # fetch each band from the dataset and calculate zonal stats, adding to the results dict
+    # calculate zonal stats for all bands in one call, adding each band's own stat to the results dict
     results = {
         "title": "ASTER Global Digital Elevation Model Zonal Statistics",
         "units": "meters difference from sea level",
         "res": "1 kilometer",
     }
-    for band in list(ds.data_vars):
-        # There are no dimensions for this dataset
-        dimension_combinations = [{}]
+    band_results = compute_zonal_stats_weighted(
+        polygon,
+        da.to_dataset(name="Gray"),
+        target_crs,
+        [{"band": band_number} for band_number in band_names],
+        var_name="Gray",
+        x_dim="x",
+        y_dim="y",
+        stats=("mean", "min", "max"),
+    )
 
-        band_results = interpolate_and_compute_zonal_stats(
-            polygon,
-            ds[band].to_dataset(name="Gray"),
-            target_crs,
-            dimension_combinations,
-            var_name="Gray",
-            x_dim="x",
-            y_dim="y",
-            compute_full_stats=True,
-        )
-
-        combo_zonal_stats_dict = band_results[0][1]
+    for combo, combo_zonal_stats_dict in band_results:
+        band = band_names[combo["band"]]
 
         if band == "min":
             if combo_zonal_stats_dict["min"] is None:

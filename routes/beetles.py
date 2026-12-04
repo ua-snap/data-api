@@ -15,7 +15,7 @@ from fetch_data import (
     get_all_possible_dimension_combinations,
 )
 from luts import DATA_ERRORS, FETCH_ERRORS, POLY_AGGREGATION_ERRORS
-from zonal_stats import interpolate_and_compute_zonal_stats
+from zonal_stats import compute_zonal_stats_weighted
 from csv_functions import create_csv
 from validate_request import (
     validate_latlon,
@@ -137,7 +137,7 @@ def run_aggregate_var_polygon(poly_id):
         for coords in iter_coords
     ]
 
-    beetle_results = interpolate_and_compute_zonal_stats(
+    beetle_results = compute_zonal_stats_weighted(
         polygon,
         ds,
         crs,
@@ -145,7 +145,7 @@ def run_aggregate_var_polygon(poly_id):
         var_name=bandname,
         x_dim="X",
         y_dim="Y",
-        compute_full_stats=True,
+        stats=("unique_values_and_counts",),
     )
 
     for (combo_dict, combo_zonal_stats_dict), dim_combo in zip(

@@ -27,7 +27,7 @@ from fetch_data import (
     cftime_value_to_ymd,
 )
 from luts import DATA_ERRORS, FETCH_ERRORS, POLY_AGGREGATION_ERRORS
-from zonal_stats import interpolate_and_compute_zonal_stats
+from zonal_stats import compute_zonal_stats_weighted
 from validate_request import (
     validate_latlon,
     latlon_is_numeric_and_in_geodetic_range,
@@ -246,7 +246,7 @@ def run_aggregate_var_polygon(poly_id, var_ep):
         for coords in iter_coords
     ]
 
-    results = interpolate_and_compute_zonal_stats(
+    results = compute_zonal_stats_weighted(
         polygon,
         ds,
         crs,
@@ -254,6 +254,7 @@ def run_aggregate_var_polygon(poly_id, var_ep):
         var_name=bandname,
         x_dim="X",
         y_dim="Y",
+        stats=("mean",),
     )
 
     for (combo_dict, combo_zonal_stats_dict), (coords, dim_combo) in zip(

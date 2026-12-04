@@ -23,9 +23,8 @@ from validate_request import (
 )
 from zonal_stats import (
     get_scale_factor,
-    rasterize_polygon,
-    interpolate,
-    calculate_zonal_means_vectorized,
+    oversampled_polygon_mask,
+    zonal_means_weighted,
 )
 from postprocessing import postprocess, prune_nulls_with_max_intensity
 from csv_functions import create_csv
@@ -234,26 +233,23 @@ def process_era5wrf_zonal_stats(polygon, datasets_dict, variables):
     polygon_area_m2 = polygon.area
     scale_factor = get_scale_factor(grid_cell_area_m2, polygon_area_m2)
 
-    # create an initial array for the basis of polygon rasterization
-    # why? polygon rasterization bogs down hard when doing it in the loop
-    da_i = interpolate(
-        ds.isel(time=0), variables[0], "X", "Y", scale_factor, method="nearest"
+    # rasterize the polygon once onto the oversampled grid shared by all variables
+    rasterized_polygon_array = oversampled_polygon_mask(
+        ds, "X", "Y", scale_factor, polygon
     )
-    rasterized_polygon_array = rasterize_polygon(da_i, "X", "Y", polygon)
 
+    # weighted means at native resolution give the oversampled zonal means
+    # without oversampling the time series
     zonal_results = {}
     for var_name in variables:
-
-        ds = datasets_dict[var_name]
-
-        # interpolate the entire time series for the variable
-        da_i_3d = interpolate(ds, var_name, "X", "Y", scale_factor, method="nearest")
-
-        # calculate zonal stats for the entire time series
-        time_series_means = calculate_zonal_means_vectorized(
-            da_i_3d, rasterized_polygon_array, "X", "Y"
+        zonal_results[var_name] = zonal_means_weighted(
+            datasets_dict[var_name],
+            var_name,
+            "X",
+            "Y",
+            scale_factor,
+            rasterized_polygon_array,
         )
-        zonal_results[var_name] = time_series_means
 
     logger.info(f"Zonal stats processed in {round(time.time() - time_start, 2)} seconds")
     return zonal_results

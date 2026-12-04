@@ -19,7 +19,7 @@ from fetch_data import (
     get_all_possible_dimension_combinations,
 )
 from luts import POLY_AGGREGATION_ERRORS
-from zonal_stats import interpolate_and_compute_zonal_stats
+from zonal_stats import compute_zonal_stats_weighted
 from validate_request import get_coverage_encodings, get_coverage_crs_str
 from csv_functions import create_csv
 from validate_request import (
@@ -123,7 +123,7 @@ def run_aggregate_var_polygon(var_ep, poly_id):
         for coords in iter_coords
     ]
 
-    results = interpolate_and_compute_zonal_stats(
+    results = compute_zonal_stats_weighted(
         polygon,
         ds,
         crs,
@@ -131,6 +131,7 @@ def run_aggregate_var_polygon(var_ep, poly_id):
         var_name=bandname,
         x_dim="X",
         y_dim="Y",
+        stats=("mean",),
     )
 
     for (combo_dict, combo_zonal_stats_dict), dim_combo in zip(results, dim_combos):
