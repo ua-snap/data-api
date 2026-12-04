@@ -83,3 +83,10 @@ def test_alfresco_area_csv(client):
     assert response.status_code == 200
     rows = list(csv.reader(io.StringIO(response.get_data(as_text=True))))
     assert len(rows) > 0
+
+    # Area downloads keep the generic HUC label and get no point-to-HUC-12 lines.
+    text = response.get_data(as_text=True)
+    location = next(line for line in text.splitlines() if line.startswith("# Location: "))
+    assert location.endswith("(HUC)")
+    assert "# Requested point:" not in text
+    assert "averaged over the HUC-12" not in text
