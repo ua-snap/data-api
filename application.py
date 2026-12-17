@@ -41,6 +41,7 @@ def get_service_categories():
     will be passed to the index.html template.
     """
     return [
+        ("AZCOT Cold-Region Operational Thresholds", "/azcot"),
         ("CMIP6", "/cmip6"),
         ("CMIP6, Downscaled", "/cmip6_downscaled"),
         ("Climate Indicators", "/indicators"),

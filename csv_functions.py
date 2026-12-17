@@ -362,6 +362,58 @@ def era5wrf_csv(data):
     }
 
 
+def azcot_csv(data, lat, lon):
+    """Return the AZCOT point response as a wide CSV: one row per stat.
+
+    This doesn't go through create_csv(), which prunes nulls: the AZCOT CSV
+    keeps every stat and period, with blank cells where there is no data.
+    Season-only stats leave the month columns blank.
+
+    Args:
+        data (dict): packaged AZCOT response (routes.azcot.package_azcot_data)
+        lat (str): requested latitude, as given in the URL
+        lon (str): requested longitude, as given in the URL
+
+    Returns:
+        CSV Response
+    """
+    periods = []
+    for stat in data["data"].values():
+        for period in stat["values"]:
+            if period not in periods:
+                periods.append(period)
+    fieldnames = ["stat_id", "description", "units"] + periods
+
+    csv_dicts = []
+    for stat_id, stat in data["data"].items():
+        row = {
+            "stat_id": stat_id,
+            "description": stat["description"],
+            "units": stat["units"],
+        }
+        row.update(stat["values"])
+        csv_dicts.append(row)
+
+    community = data["metadata"]["community"]
+    place = community["name"] if community else f"{lat} {lon}"
+
+    metadata = f"# Location: {place}\n"
+    metadata += f"# Citation: {data['metadata']['citation']}\n"
+    metadata += (
+        "# Values: Oct-Mar cold season (season) and months (oct-mar), "
+        "1991-2020 ERA5 climatology; blank = no data\n"
+    )
+
+    return write_csv(
+        {
+            "metadata": metadata,
+            "fieldnames": fieldnames,
+            "csv_dicts": csv_dicts,
+            "filename": quote(f"AZCOT cold-season statistics for {place}.csv"),
+        }
+    )
+
+
 def beetles_csv(data):
     # If this is an area, we include percentages in the CSV fields.
     if (
