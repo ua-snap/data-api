@@ -1,0 +1,1008 @@
+{
+ "data": {
+  "ar70_38_design_type": {
+   "description": "AR 70-38 design type",
+   "units": null,
+   "values": {
+    "season": "C1"
+   }
+  },
+  "atp_zone_design": {
+   "description": "ATP cold zone, design",
+   "units": null,
+   "values": {
+    "season": "4"
+   }
+  },
+  "atp_zone_record": {
+   "description": "ATP cold zone, record low",
+   "units": null,
+   "values": {
+    "season": "4"
+   }
+  },
+  "atp_zone_typical": {
+   "description": "ATP cold zone, typical",
+   "units": null,
+   "values": {
+    "season": "2"
+   }
+  },
+  "coldest_month": {
+   "description": "Coldest month",
+   "units": null,
+   "values": {
+    "season": "jan"
+   }
+  },
+  "frostbite_amber_share": {
+   "description": "Hours at frostbite danger level amber",
+   "units": "%",
+   "values": {
+    "dec": 56.98,
+    "feb": 62.37,
+    "jan": 69.46,
+    "mar": 64.89,
+    "nov": 12.35,
+    "oct": 0.0,
+    "season": 44.22
+   }
+  },
+  "frostbite_green_share": {
+   "description": "Hours at frostbite danger level green",
+   "units": "%",
+   "values": {
+    "dec": 18.19,
+    "feb": 14.54,
+    "jan": 11.25,
+    "mar": 14.92,
+    "nov": 13.88,
+    "oct": 0.5,
+    "season": 12.16
+   }
+  },
+  "frostbite_none_share": {
+   "description": "Hours with no frostbite danger",
+   "units": "%",
+   "values": {
+    "dec": 24.83,
+    "feb": 23.08,
+    "jan": 19.3,
+    "mar": 20.19,
+    "nov": 73.76,
+    "oct": 99.5,
+    "season": 43.61
+   }
+  },
+  "frostbite_red_share": {
+   "description": "Hours at frostbite danger level red",
+   "units": "%",
+   "values": {
+    "dec": 0.0,
+    "feb": 0.01,
+    "jan": 0.0,
+    "mar": 0.0,
+    "nov": 0.0,
+    "oct": 0.0,
+    "season": 0.0
+   }
+  },
+  "frostbite_time_min": {
+   "description": "Shortest time to frostbite",
+   "units": "min",
+   "values": {
+    "dec": 6.4,
+    "feb": 4.96,
+    "jan": 5.23,
+    "mar": 5.38,
+    "nov": 8.94,
+    "oct": 66.12,
+    "season": 4.96
+   }
+  },
+  "sd_gt_15": {
+   "description": "Hours with snow depth > 15 in",
+   "units": "%",
+   "values": {
+    "dec": null,
+    "feb": null,
+    "jan": null,
+    "mar": null,
+    "nov": null,
+    "oct": null,
+    "season": null
+   }
+  },
+  "sd_gt_20": {
+   "description": "Hours with snow depth > 20 in",
+   "units": "%",
+   "values": {
+    "dec": null,
+    "feb": null,
+    "jan": null,
+    "mar": null,
+    "nov": null,
+    "oct": null,
+    "season": null
+   }
+  },
+  "sd_gt_40": {
+   "description": "Hours with snow depth > 40 in",
+   "units": "%",
+   "values": {
+    "dec": null,
+    "feb": null,
+    "jan": null,
+    "mar": null,
+    "nov": null,
+    "oct": null,
+    "season": null
+   }
+  },
+  "sd_gt_8": {
+   "description": "Hours with snow depth > 8 in",
+   "units": "%",
+   "values": {
+    "dec": null,
+    "feb": null,
+    "jan": null,
+    "mar": null,
+    "nov": null,
+    "oct": null,
+    "season": null
+   }
+  },
+  "sd_max": {
+   "description": "Highest snow depth",
+   "units": "in",
+   "values": {
+    "dec": null,
+    "feb": null,
+    "jan": null,
+    "mar": null,
+    "nov": null,
+    "oct": null,
+    "season": null
+   }
+  },
+  "sd_mean": {
+   "description": "Mean snow depth",
+   "units": "in",
+   "values": {
+    "dec": null,
+    "feb": null,
+    "jan": null,
+    "mar": null,
+    "nov": null,
+    "oct": null,
+    "season": null
+   }
+  },
+  "sd_min": {
+   "description": "Lowest snow depth",
+   "units": "in",
+   "values": {
+    "dec": null,
+    "feb": null,
+    "jan": null,
+    "mar": null,
+    "nov": null,
+    "oct": null,
+    "season": null
+   }
+  },
+  "sf24_ge10_days": {
+   "description": "Days per year with a 24-hour snowfall load ≥ 10 lbf/ft²",
+   "units": "days/year",
+   "values": {
+    "dec": 0.0,
+    "feb": 0.0,
+    "jan": 0.0,
+    "mar": 0.0,
+    "nov": 0.0,
+    "oct": 0.0,
+    "season": 0.0
+   }
+  },
+  "sf24_ge10_years": {
+   "description": "Years with a 24-hour snowfall load ≥ 10 lbf/ft²",
+   "units": "% of years",
+   "values": {
+    "dec": 0.0,
+    "feb": 0.0,
+    "jan": 0.0,
+    "mar": 0.0,
+    "nov": 0.0,
+    "oct": 0.0,
+    "season": 0.0
+   }
+  },
+  "sf24_max": {
+   "description": "Record 24-hour snowfall load",
+   "units": "lbf/ft2",
+   "values": {
+    "dec": 3.14,
+    "feb": 2.98,
+    "jan": 2.99,
+    "mar": 1.83,
+    "nov": 3.46,
+    "oct": 3.2,
+    "season": 3.46
+   }
+  },
+  "sf24_mean_annual_max": {
+   "description": "Mean annual largest 24-hour snowfall load",
+   "units": "lbf/ft2",
+   "values": {
+    "dec": 1.5,
+    "feb": 1.4,
+    "jan": 1.24,
+    "mar": 0.89,
+    "nov": 1.62,
+    "oct": 1.31,
+    "season": 2.36
+   }
+  },
+  "sf72_max": {
+   "description": "Record 72-hour snowfall load",
+   "units": "lbf/ft2",
+   "values": {
+    "dec": 4.62,
+    "feb": 4.91,
+    "jan": 4.43,
+    "mar": 3.35,
+    "nov": 5.47,
+    "oct": 5.0,
+    "season": 5.47
+   }
+  },
+  "sf72_mean_annual_max": {
+   "description": "Mean annual largest 72-hour snowfall load",
+   "units": "lbf/ft2",
+   "values": {
+    "dec": 2.18,
+    "feb": 2.16,
+    "jan": 2.11,
+    "mar": 1.48,
+    "nov": 2.55,
+    "oct": 1.93,
+    "season": 3.56
+   }
+  },
+  "sl_ge_10": {
+   "description": "Hours with snowpack load ≥ 10 lbf/ft²",
+   "units": "%",
+   "values": {
+    "dec": null,
+    "feb": null,
+    "jan": null,
+    "mar": null,
+    "nov": null,
+    "oct": null,
+    "season": null
+   }
+  },
+  "sl_ge_20": {
+   "description": "Hours with snowpack load ≥ 20 lbf/ft²",
+   "units": "%",
+   "values": {
+    "dec": null,
+    "feb": null,
+    "jan": null,
+    "mar": null,
+    "nov": null,
+    "oct": null,
+    "season": null
+   }
+  },
+  "sl_ge_25": {
+   "description": "Hours with snowpack load ≥ 25 lbf/ft²",
+   "units": "%",
+   "values": {
+    "dec": null,
+    "feb": null,
+    "jan": null,
+    "mar": null,
+    "nov": null,
+    "oct": null,
+    "season": null
+   }
+  },
+  "sl_ge_30": {
+   "description": "Hours with snowpack load ≥ 30 lbf/ft²",
+   "units": "%",
+   "values": {
+    "dec": null,
+    "feb": null,
+    "jan": null,
+    "mar": null,
+    "nov": null,
+    "oct": null,
+    "season": null
+   }
+  },
+  "sl_ge_40": {
+   "description": "Hours with snowpack load ≥ 40 lbf/ft²",
+   "units": "%",
+   "values": {
+    "dec": null,
+    "feb": null,
+    "jan": null,
+    "mar": null,
+    "nov": null,
+    "oct": null,
+    "season": null
+   }
+  },
+  "sl_ge_45": {
+   "description": "Hours with snowpack load ≥ 45 lbf/ft²",
+   "units": "%",
+   "values": {
+    "dec": null,
+    "feb": null,
+    "jan": null,
+    "mar": null,
+    "nov": null,
+    "oct": null,
+    "season": null
+   }
+  },
+  "sl_ge_50": {
+   "description": "Hours with snowpack load ≥ 50 lbf/ft²",
+   "units": "%",
+   "values": {
+    "dec": null,
+    "feb": null,
+    "jan": null,
+    "mar": null,
+    "nov": null,
+    "oct": null,
+    "season": null
+   }
+  },
+  "sl_max": {
+   "description": "Highest snowpack load",
+   "units": "lbf/ft2",
+   "values": {
+    "dec": null,
+    "feb": null,
+    "jan": null,
+    "mar": null,
+    "nov": null,
+    "oct": null,
+    "season": null
+   }
+  },
+  "sl_mean": {
+   "description": "Mean snowpack load",
+   "units": "lbf/ft2",
+   "values": {
+    "dec": null,
+    "feb": null,
+    "jan": null,
+    "mar": null,
+    "nov": null,
+    "oct": null,
+    "season": null
+   }
+  },
+  "sl_min": {
+   "description": "Lowest snowpack load",
+   "units": "lbf/ft2",
+   "values": {
+    "dec": null,
+    "feb": null,
+    "jan": null,
+    "mar": null,
+    "nov": null,
+    "oct": null,
+    "season": null
+   }
+  },
+  "storm_ge20_per_year": {
+   "description": "Storms per year with a total snowfall load ≥ 20 lbf/ft²",
+   "units": "storms/year",
+   "values": {
+    "dec": 0.0,
+    "feb": 0.0,
+    "jan": 0.0,
+    "mar": 0.0,
+    "nov": 0.0,
+    "oct": 0.0,
+    "season": 0.0
+   }
+  },
+  "storm_ge20_years": {
+   "description": "Years with a storm-total snowfall load ≥ 20 lbf/ft²",
+   "units": "% of years",
+   "values": {
+    "dec": 0.0,
+    "feb": 0.0,
+    "jan": 0.0,
+    "mar": 0.0,
+    "nov": 0.0,
+    "oct": 0.0,
+    "season": 0.0
+   }
+  },
+  "storm_max": {
+   "description": "Record storm-total snowfall load",
+   "units": "lbf/ft2",
+   "values": {
+    "dec": 3.8,
+    "feb": 5.2,
+    "jan": 4.58,
+    "mar": 3.38,
+    "nov": 5.41,
+    "oct": 4.94,
+    "season": 5.41
+   }
+  },
+  "storm_mean_annual_max": {
+   "description": "Mean annual largest storm-total snowfall load",
+   "units": "lbf/ft2",
+   "values": {
+    "dec": 1.79,
+    "feb": 1.82,
+    "jan": 1.55,
+    "mar": 1.15,
+    "nov": 2.1,
+    "oct": 1.62,
+    "season": 3.24
+   }
+  },
+  "surface_type": {
+   "description": "Surface type",
+   "units": null,
+   "values": {
+    "season": "ocean"
+   }
+  },
+  "t2_design_10pct": {
+   "description": "Design cold, 10%",
+   "units": "degF",
+   "values": {
+    "dec": -7.0,
+    "feb": -13.0,
+    "jan": -13.0,
+    "mar": -9.0,
+    "nov": 7.0,
+    "oct": 24.0,
+    "season": -13.0
+   }
+  },
+  "t2_design_1pct": {
+   "description": "Design cold, 1%",
+   "units": "degF",
+   "values": {
+    "dec": -16.0,
+    "feb": -25.0,
+    "jan": -24.0,
+    "mar": -17.0,
+    "nov": -3.0,
+    "oct": 17.0,
+    "season": -25.0
+   }
+  },
+  "t2_design_5pct": {
+   "description": "Design cold, 5%",
+   "units": "degF",
+   "values": {
+    "dec": -11.0,
+    "feb": -17.0,
+    "jan": -16.0,
+    "mar": -12.0,
+    "nov": 3.0,
+    "oct": 22.0,
+    "season": -17.0
+   }
+  },
+  "t2_freeze_thaw_days": {
+   "description": "Freeze-thaw days per year",
+   "units": "days",
+   "values": {
+    "dec": 0.57,
+    "feb": 0.77,
+    "jan": 0.5,
+    "mar": 0.53,
+    "nov": 3.13,
+    "oct": 6.07,
+    "season": 11.57
+   }
+  },
+  "t2_le_-20": {
+   "description": "Hours with air temperature ≤ -20 °F",
+   "units": "%",
+   "values": {
+    "dec": 0.08,
+    "feb": 3.06,
+    "jan": 2.13,
+    "mar": 0.52,
+    "nov": 0.0,
+    "oct": 0.0,
+    "season": 0.93
+   }
+  },
+  "t2_le_-25": {
+   "description": "Hours with air temperature ≤ -25 °F",
+   "units": "%",
+   "values": {
+    "dec": 0.0,
+    "feb": 1.09,
+    "jan": 0.82,
+    "mar": 0.04,
+    "nov": 0.0,
+    "oct": 0.0,
+    "season": 0.31
+   }
+  },
+  "t2_le_-40": {
+   "description": "Hours with air temperature ≤ -40 °F",
+   "units": "%",
+   "values": {
+    "dec": 0.0,
+    "feb": 0.0,
+    "jan": 0.0,
+    "mar": 0.0,
+    "nov": 0.0,
+    "oct": 0.0,
+    "season": 0.0
+   }
+  },
+  "t2_le_-50": {
+   "description": "Hours with air temperature ≤ -50 °F",
+   "units": "%",
+   "values": {
+    "dec": 0.0,
+    "feb": 0.0,
+    "jan": 0.0,
+    "mar": 0.0,
+    "nov": 0.0,
+    "oct": 0.0,
+    "season": 0.0
+   }
+  },
+  "t2_le_-60": {
+   "description": "Hours with air temperature ≤ -60 °F",
+   "units": "%",
+   "values": {
+    "dec": 0.0,
+    "feb": 0.0,
+    "jan": 0.0,
+    "mar": 0.0,
+    "nov": 0.0,
+    "oct": 0.0,
+    "season": 0.0
+   }
+  },
+  "t2_le_-65": {
+   "description": "Hours with air temperature ≤ -65 °F",
+   "units": "%",
+   "values": {
+    "dec": 0.0,
+    "feb": 0.0,
+    "jan": 0.0,
+    "mar": 0.0,
+    "nov": 0.0,
+    "oct": 0.0,
+    "season": 0.0
+   }
+  },
+  "t2_le_0": {
+   "description": "Hours with air temperature ≤ 0 °F",
+   "units": "%",
+   "values": {
+    "dec": 28.71,
+    "feb": 44.57,
+    "jan": 49.79,
+    "mar": 38.86,
+    "nov": 2.3,
+    "oct": 0.0,
+    "season": 27.22
+   }
+  },
+  "t2_le_32": {
+   "description": "Hours with air temperature ≤ 32 °F",
+   "units": "%",
+   "values": {
+    "dec": 99.31,
+    "feb": 99.21,
+    "jan": 99.42,
+    "mar": 99.41,
+    "nov": 91.03,
+    "oct": 43.64,
+    "season": 88.48
+   }
+  },
+  "t2_max": {
+   "description": "Record high air temperature",
+   "units": "degF",
+   "values": {
+    "dec": 35.07,
+    "feb": 34.85,
+    "jan": 36.2,
+    "mar": 35.83,
+    "nov": 39.42,
+    "oct": 50.35,
+    "season": 50.35
+   }
+  },
+  "t2_mean": {
+   "description": "Mean air temperature",
+   "units": "degF",
+   "values": {
+    "dec": 6.9,
+    "feb": 3.59,
+    "jan": 1.69,
+    "mar": 4.63,
+    "nov": 20.27,
+    "oct": 32.11,
+    "season": 11.61
+   }
+  },
+  "t2_min": {
+   "description": "Record low air temperature",
+   "units": "degF",
+   "values": {
+    "dec": -24.93,
+    "feb": -33.32,
+    "jan": -30.3,
+    "mar": -26.11,
+    "nov": -12.39,
+    "oct": 10.54,
+    "season": -33.32
+   }
+  },
+  "t2_min_month": {
+   "description": "Month of the record low air temperature",
+   "units": null,
+   "values": {
+    "season": "feb"
+   }
+  },
+  "verdict_SLa": {
+   "description": "Verdict: Portable equipment / tentage (24-hour snowfall) (10 lbf/ft²)",
+   "units": null,
+   "values": {
+    "dec": "OK",
+    "feb": "OK",
+    "jan": "OK",
+    "mar": "OK",
+    "nov": "OK",
+    "oct": "OK",
+    "season": "OK"
+   }
+  },
+  "verdict_SLb": {
+   "description": "Verdict: Temporary rigid shelters / portable hangars (storm total) (20 lbf/ft²)",
+   "units": null,
+   "values": {
+    "dec": "OK",
+    "feb": "OK",
+    "jan": "OK",
+    "mar": "OK",
+    "nov": "OK",
+    "oct": "OK",
+    "season": "OK"
+   }
+  },
+  "verdict_SLc": {
+   "description": "Verdict: Life-sustaining structures (snowpack) (25 lbf/ft²)",
+   "units": null,
+   "values": {
+    "dec": "N/A",
+    "feb": "N/A",
+    "jan": "N/A",
+    "mar": "N/A",
+    "nov": "N/A",
+    "oct": "N/A",
+    "season": "N/A"
+   }
+  },
+  "verdict_SLd": {
+   "description": "Verdict: Semipermanent structures (snowpack) (48 lbf/ft²)",
+   "units": null,
+   "values": {
+    "dec": "N/A",
+    "feb": "N/A",
+    "jan": "N/A",
+    "mar": "N/A",
+    "nov": "N/A",
+    "oct": "N/A",
+    "season": "N/A"
+   }
+  },
+  "verdict_T3a": {
+   "description": "Verdict: Wheeled vehicle (8 in)",
+   "units": null,
+   "values": {
+    "dec": null,
+    "feb": null,
+    "jan": null,
+    "mar": null,
+    "nov": null,
+    "oct": null,
+    "season": null
+   }
+  },
+  "verdict_T3b": {
+   "description": "Verdict: Wheeled 4x4 or greater (15 in)",
+   "units": null,
+   "values": {
+    "dec": null,
+    "feb": null,
+    "jan": null,
+    "mar": null,
+    "nov": null,
+    "oct": null,
+    "season": null
+   }
+  },
+  "verdict_T3c": {
+   "description": "Verdict: Wheeled 4x4 or greater with snow chains (20 in)",
+   "units": null,
+   "values": {
+    "dec": null,
+    "feb": null,
+    "jan": null,
+    "mar": null,
+    "nov": null,
+    "oct": null,
+    "season": null
+   }
+  },
+  "verdict_T3d": {
+   "description": "Verdict: Tracked vehicle (40 in)",
+   "units": null,
+   "values": {
+    "dec": null,
+    "feb": null,
+    "jan": null,
+    "mar": null,
+    "nov": null,
+    "oct": null,
+    "season": null
+   }
+  },
+  "verdict_T3e": {
+   "description": "Verdict: Over-snow vehicle",
+   "units": null,
+   "values": {
+    "dec": null,
+    "feb": null,
+    "jan": null,
+    "mar": null,
+    "nov": null,
+    "oct": null,
+    "season": null
+   }
+  },
+  "verdict_WNa": {
+   "description": "Verdict: Life-sustaining structures (100 mph wind) (87 kn)",
+   "units": null,
+   "values": {
+    "dec": "OK",
+    "feb": "OK",
+    "jan": "OK",
+    "mar": "OK",
+    "nov": "OK",
+    "oct": "OK",
+    "season": "OK"
+   }
+  },
+  "wct_le_-20": {
+   "description": "Hours with wind chill ≤ -20 °F",
+   "units": "%",
+   "values": {
+    "dec": 21.68,
+    "feb": 37.14,
+    "jan": 42.62,
+    "mar": 29.82,
+    "nov": 0.94,
+    "oct": 0.0,
+    "season": 21.9
+   }
+  },
+  "wct_le_-40": {
+   "description": "Hours with wind chill ≤ -40 °F",
+   "units": "%",
+   "values": {
+    "dec": 0.74,
+    "feb": 4.29,
+    "jan": 4.32,
+    "mar": 1.22,
+    "nov": 0.0,
+    "oct": 0.0,
+    "season": 1.73
+   }
+  },
+  "wct_le_-60": {
+   "description": "Hours with wind chill ≤ -60 °F",
+   "units": "%",
+   "values": {
+    "dec": 0.0,
+    "feb": 0.1,
+    "jan": 0.05,
+    "mar": 0.0,
+    "nov": 0.0,
+    "oct": 0.0,
+    "season": 0.03
+   }
+  },
+  "wct_le_-65": {
+   "description": "Hours with wind chill ≤ -65 °F",
+   "units": "%",
+   "values": {
+    "dec": 0.0,
+    "feb": 0.0,
+    "jan": 0.0,
+    "mar": 0.0,
+    "nov": 0.0,
+    "oct": 0.0,
+    "season": 0.0
+   }
+  },
+  "wct_le_0": {
+   "description": "Hours with wind chill ≤ 0 °F",
+   "units": "%",
+   "values": {
+    "dec": 70.48,
+    "feb": 77.55,
+    "jan": 80.66,
+    "mar": 78.76,
+    "nov": 13.41,
+    "oct": 0.0,
+    "season": 53.3
+   }
+  },
+  "wct_max": {
+   "description": "Record high wind chill",
+   "units": "degF",
+   "values": {
+    "dec": 28.14,
+    "feb": 24.09,
+    "jan": 24.58,
+    "mar": 25.88,
+    "nov": 42.2,
+    "oct": 48.47,
+    "season": 48.47
+   }
+  },
+  "wct_mean": {
+   "description": "Mean wind chill",
+   "units": "degF",
+   "values": {
+    "dec": -8.48,
+    "feb": -13.69,
+    "jan": -15.69,
+    "mar": -11.65,
+    "nov": 14.99,
+    "oct": 28.81,
+    "season": -0.83
+   }
+  },
+  "wct_min": {
+   "description": "Record low wind chill",
+   "units": "degF",
+   "values": {
+    "dec": -48.44,
+    "feb": -63.08,
+    "jan": -62.09,
+    "mar": -54.84,
+    "nov": -33.78,
+    "oct": 11.76,
+    "season": -63.08
+   }
+  },
+  "wspd_gt_12": {
+   "description": "Hours with wind speed > 12 kn",
+   "units": "%",
+   "values": {
+    "dec": 59.96,
+    "feb": 53.38,
+    "jan": 56.25,
+    "mar": 45.91,
+    "nov": 66.88,
+    "oct": 60.28,
+    "season": 57.12
+   }
+  },
+  "wspd_gt_20": {
+   "description": "Hours with wind speed > 20 kn",
+   "units": "%",
+   "values": {
+    "dec": 18.58,
+    "feb": 18.03,
+    "jan": 16.63,
+    "mar": 11.55,
+    "nov": 24.44,
+    "oct": 16.98,
+    "season": 17.66
+   }
+  },
+  "wspd_gt_30": {
+   "description": "Hours with wind speed > 30 kn",
+   "units": "%",
+   "values": {
+    "dec": 1.08,
+    "feb": 1.31,
+    "jan": 1.02,
+    "mar": 0.52,
+    "nov": 1.68,
+    "oct": 0.48,
+    "season": 1.01
+   }
+  },
+  "wspd_gt_45": {
+   "description": "Hours with wind speed > 45 kn",
+   "units": "%",
+   "values": {
+    "dec": 0.0,
+    "feb": 0.01,
+    "jan": 0.0,
+    "mar": 0.0,
+    "nov": 0.0,
+    "oct": 0.0,
+    "season": 0.0
+   }
+  },
+  "wspd_gt_87": {
+   "description": "Hours with wind speed > 87 kn",
+   "units": "%",
+   "values": {
+    "dec": 0.0,
+    "feb": 0.0,
+    "jan": 0.0,
+    "mar": 0.0,
+    "nov": 0.0,
+    "oct": 0.0,
+    "season": 0.0
+   }
+  },
+  "wspd_max": {
+   "description": "Highest wind speed",
+   "units": "kn",
+   "values": {
+    "dec": 42.65,
+    "feb": 48.16,
+    "jan": 37.24,
+    "mar": 38.71,
+    "nov": 43.56,
+    "oct": 40.19,
+    "season": 48.16
+   }
+  },
+  "wspd_mean": {
+   "description": "Mean wind speed",
+   "units": "kn",
+   "values": {
+    "dec": 14.25,
+    "feb": 13.54,
+    "jan": 13.64,
+    "mar": 12.15,
+    "nov": 15.34,
+    "oct": 13.95,
+    "season": 13.81
+   }
+  },
+  "wspd_min": {
+   "description": "Lowest wind speed",
+   "units": "kn",
+   "values": {
+    "dec": 0.15,
+    "feb": 0.12,
+    "jan": 0.08,
+    "mar": 0.11,
+    "nov": 0.08,
+    "oct": 0.13,
+    "season": 0.08
+   }
+  }
+ },
+ "metadata": {
+  "citation": "Affleck, R. T., M. L. Michaels, B. Hoch, E. P. Barrett, J. N. Williams, Z. J. Zody, P. Toebben, and M. E. Hefner. 2026. Arctic and Subarctic Zonal Characterization and Operational Thresholding (AZCOT). ERDC/CRREL TR-26-5. Hanover, NH: US Army Engineer Research and Development Center, Cold Regions Research and Engineering Laboratory.",
+  "community": null,
+  "lat": 66.95,
+  "lon": -165.0
+ }
+}

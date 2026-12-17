@@ -707,3 +707,99 @@ all_cmip6_downscaled_scenarios = set(
 )
 
 valid_kuti_communityIDs = {"AK182": "Kasaan", "AK91": "Craig"}
+
+# AZCOT (azcot_xy_wcs coverage): citation for the dataset and the short label
+# for each stat, keyed by stat ID in coverage order. The labels are plain text
+# for UI and CSV headers; longer definitions live in the coverage's
+# stat_definitions attribute and the front end. Edit labels here freely: a stat
+# missing from this dict falls back to its stat ID (see routes/azcot.py).
+AZCOT_CITATION = (
+    "Affleck, R. T., M. L. Michaels, B. Hoch, E. P. Barrett, J. N. Williams, "
+    "Z. J. Zody, P. Toebben, and M. E. Hefner. 2026. Arctic and Subarctic Zonal "
+    "Characterization and Operational Thresholding (AZCOT). ERDC/CRREL TR-26-5. "
+    "Hanover, NH: US Army Engineer Research and Development Center, Cold Regions "
+    "Research and Engineering Laboratory."
+)
+
+azcot_stat_labels = {
+    "t2_min": "Record low air temperature",
+    "t2_mean": "Mean air temperature",
+    "t2_max": "Record high air temperature",
+    "wct_min": "Record low wind chill",
+    "wct_mean": "Mean wind chill",
+    "wct_max": "Record high wind chill",
+    "wspd_min": "Lowest wind speed",
+    "wspd_mean": "Mean wind speed",
+    "wspd_max": "Highest wind speed",
+    "sd_min": "Lowest snow depth",
+    "sd_mean": "Mean snow depth",
+    "sd_max": "Highest snow depth",
+    "sl_min": "Lowest snowpack load",
+    "sl_mean": "Mean snowpack load",
+    "sl_max": "Highest snowpack load",
+    "t2_freeze_thaw_days": "Freeze-thaw days per year",
+    "t2_design_1pct": "Design cold, 1%",
+    "t2_design_5pct": "Design cold, 5%",
+    "t2_design_10pct": "Design cold, 10%",
+    "coldest_month": "Coldest month",
+    "t2_min_month": "Month of the record low air temperature",
+    "ar70_38_design_type": "AR 70-38 design type",
+    "atp_zone_typical": "ATP cold zone, typical",
+    "atp_zone_design": "ATP cold zone, design",
+    "atp_zone_record": "ATP cold zone, record low",
+    "t2_le_32": "Hours with air temperature ≤ 32 °F",
+    "t2_le_0": "Hours with air temperature ≤ 0 °F",
+    "t2_le_-20": "Hours with air temperature ≤ -20 °F",
+    "t2_le_-25": "Hours with air temperature ≤ -25 °F",
+    "t2_le_-40": "Hours with air temperature ≤ -40 °F",
+    "t2_le_-50": "Hours with air temperature ≤ -50 °F",
+    "t2_le_-60": "Hours with air temperature ≤ -60 °F",
+    "t2_le_-65": "Hours with air temperature ≤ -65 °F",
+    "wct_le_0": "Hours with wind chill ≤ 0 °F",
+    "wct_le_-20": "Hours with wind chill ≤ -20 °F",
+    "wct_le_-40": "Hours with wind chill ≤ -40 °F",
+    "wct_le_-60": "Hours with wind chill ≤ -60 °F",
+    "wct_le_-65": "Hours with wind chill ≤ -65 °F",
+    "wspd_gt_12": "Hours with wind speed > 12 kn",
+    "wspd_gt_20": "Hours with wind speed > 20 kn",
+    "wspd_gt_30": "Hours with wind speed > 30 kn",
+    "wspd_gt_45": "Hours with wind speed > 45 kn",
+    "wspd_gt_87": "Hours with wind speed > 87 kn",
+    "sd_gt_8": "Hours with snow depth > 8 in",
+    "sd_gt_15": "Hours with snow depth > 15 in",
+    "sd_gt_20": "Hours with snow depth > 20 in",
+    "sd_gt_40": "Hours with snow depth > 40 in",
+    "sl_ge_10": "Hours with snowpack load ≥ 10 lbf/ft²",
+    "sl_ge_20": "Hours with snowpack load ≥ 20 lbf/ft²",
+    "sl_ge_25": "Hours with snowpack load ≥ 25 lbf/ft²",
+    "sl_ge_30": "Hours with snowpack load ≥ 30 lbf/ft²",
+    "sl_ge_40": "Hours with snowpack load ≥ 40 lbf/ft²",
+    "sl_ge_45": "Hours with snowpack load ≥ 45 lbf/ft²",
+    "sl_ge_50": "Hours with snowpack load ≥ 50 lbf/ft²",
+    "frostbite_red_share": "Hours at frostbite danger level red",
+    "frostbite_amber_share": "Hours at frostbite danger level amber",
+    "frostbite_green_share": "Hours at frostbite danger level green",
+    "frostbite_none_share": "Hours with no frostbite danger",
+    "frostbite_time_min": "Shortest time to frostbite",
+    "sf24_max": "Record 24-hour snowfall load",
+    "sf24_mean_annual_max": "Mean annual largest 24-hour snowfall load",
+    "sf24_ge10_years": "Years with a 24-hour snowfall load ≥ 10 lbf/ft²",
+    "sf24_ge10_days": "Days per year with a 24-hour snowfall load ≥ 10 lbf/ft²",
+    "storm_max": "Record storm-total snowfall load",
+    "storm_mean_annual_max": "Mean annual largest storm-total snowfall load",
+    "storm_ge20_years": "Years with a storm-total snowfall load ≥ 20 lbf/ft²",
+    "storm_ge20_per_year": "Storms per year with a total snowfall load ≥ 20 lbf/ft²",
+    "sf72_max": "Record 72-hour snowfall load",
+    "sf72_mean_annual_max": "Mean annual largest 72-hour snowfall load",
+    "surface_type": "Surface type",
+    "verdict_T3a": "Verdict: Wheeled vehicle (8 in)",
+    "verdict_T3b": "Verdict: Wheeled 4x4 or greater (15 in)",
+    "verdict_T3c": "Verdict: Wheeled 4x4 or greater with snow chains (20 in)",
+    "verdict_T3d": "Verdict: Tracked vehicle (40 in)",
+    "verdict_T3e": "Verdict: Over-snow vehicle",
+    "verdict_SLa": "Verdict: Portable equipment / tentage (24-hour snowfall) (10 lbf/ft²)",
+    "verdict_SLb": "Verdict: Temporary rigid shelters / portable hangars (storm total) (20 lbf/ft²)",
+    "verdict_SLc": "Verdict: Life-sustaining structures (snowpack) (25 lbf/ft²)",
+    "verdict_SLd": "Verdict: Semipermanent structures (snowpack) (48 lbf/ft²)",
+    "verdict_WNa": "Verdict: Life-sustaining structures (100 mph wind) (87 kn)",
+}

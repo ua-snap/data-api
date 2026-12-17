@@ -1,0 +1,330 @@
+{% extends 'documentation/dataset_base.html' %} {% block title %}AZCOT: Arctic
+and Subarctic Zonal Characterization and Operational Thresholding{% endblock %}
+{% block intro %}
+<p>
+  This endpoint provides cold-season climate statistics from the AZCOT project
+  for any point from 60&deg;N to the North Pole. The statistics summarize hourly
+  ERA5 reanalysis for 1991&ndash;2020 over the October&ndash;March cold season
+  (February 29 excluded) on a 0.25&deg; grid. They cover air temperature, wind
+  chill, wind speed, snow depth, snowpack load, frostbite danger, snowfall
+  loads, design cold temperatures, cold zones, and verdicts against operational
+  design limits.
+</p>
+
+<p>
+  Each statistic is given for the cold season as a whole and for each month from
+  October through March. A query returns the values for the 0.25&deg; grid cell
+  that contains the requested point.
+</p>
+
+<p>
+  Links to the source report and citation are included in the
+  <a href="#source-data">source data and references</a> section below.
+</p>
+{% endblock %} {% block variables %}
+<p>
+  Every response contains all of the statistics below, keyed by ID and in this
+  order. Statistics whose values are labels rather than numbers have no units;
+  their possible values are listed in the
+  <a href="#code_tables">code tables</a> section. Statistics marked
+  <em>season only</em> have a value for the whole cold season but not for
+  individual months.
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Description</th>
+      <th>Units</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for _, stat in metadata.stats | dictsort %} {% set units =
+    metadata.units[stat] %}
+    <tr>
+      <td class="nowrap"><code>{{ stat }}</code></td>
+      <td>
+        {{ stat_labels.get(stat, stat) }}{% if stat in metadata.season_only %}
+        (<em>season only</em>){% endif %}
+      </td>
+      <td class="nowrap">
+        {% if units.startswith('code:') %}label (<code
+          >{{ units.split(':', 1)[1] }}</code
+        >){% else %}{{ units }}{% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<p>
+  Units: <code>degF</code> is degrees Fahrenheit, <code>kn</code> is knots
+  (hourly mean 10&nbsp;m wind), <code>in</code> is inches,
+  <code>lbf/ft2</code> is pounds-force per square foot, and <code>min</code> is
+  minutes. <code>%</code> is the percentage of hours, <code>% of years</code> is
+  the percentage of the 30 years, and <code>days</code>,
+  <code>days/year</code> and <code>storms/year</code> are counts per year.
+</p>
+{% endblock %} {% block additional_sections %}
+<h3 id="periods">Periods</h3>
+
+<p>Each statistic's <code>values</code> are keyed by period:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Period</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>season</code></td>
+      <td>The October&ndash;March cold season as a whole</td>
+    </tr>
+    <tr>
+      <td>
+        <code>oct</code>, <code>nov</code>, <code>dec</code>,
+        <code>jan</code>, <code>feb</code>, <code>mar</code>
+      </td>
+      <td>Individual months, in cold-season order</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="code_tables">Code tables</h3>
+
+<p>
+  These statistics are returned as labels. The table name matches the one shown
+  in the units column of the variables table above.
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Table</th>
+      <th>Possible values</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for table, codes in metadata.codes | dictsort %}
+    <tr>
+      <td class="nowrap"><code>{{ table }}</code></td>
+      <td>
+        {% for _, label in codes | dictsort %}<code>{{ label }}</code>{% if not
+        loop.last %}, {% endif %}{% endfor %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %} {% block endpoints %}
+<h4>Point query</h4>
+
+<p>
+  Query all AZCOT statistics for the grid cell containing a point specified by
+  latitude and longitude. Points must be at or north of 59.875&deg;N; any
+  longitude is accepted.
+</p>
+
+<table class="endpoints">
+  <thead>
+    <tr>
+      <th class="endpoint-label">Endpoint</th>
+      <th class="endpoint-url">Example URL</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>AZCOT point query</td>
+      <td>
+        <a href="/azcot/point/64.84/-147.72">/azcot/point/64.84/-147.72</a>
+      </td>
+    </tr>
+    <tr>
+      <td>AZCOT point query for a community</td>
+      <td>
+        <a href="/azcot/point/64.8378/-147.716?community=AK124"
+          >/azcot/point/64.8378/-147.716?community=AK124</a
+        >
+      </td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr>
+      <td colspan="2">
+        CSV output is also available by appending <code>?format=csv</code> to
+        the URL.
+      </td>
+    </tr>
+  </tfoot>
+</table>
+
+<h4>Path and query parameters</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th>Required</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>lat</code></td>
+      <td>Yes</td>
+      <td>WGS84 latitude in decimal degrees, from 59.875 through 90.</td>
+    </tr>
+    <tr>
+      <td><code>lon</code></td>
+      <td>Yes</td>
+      <td>WGS84 longitude in decimal degrees, from -180 through 180.</td>
+    </tr>
+    <tr>
+      <td><code>community</code></td>
+      <td>No</td>
+      <td>
+        A community ID (for example, <code>AK124</code>) from the
+        <a href="/places/communities">communities list</a>. It only labels the
+        response: the data always come from the <code>lat</code> and
+        <code>lon</code> in the URL, so pass the community's own coordinates.
+      </td>
+    </tr>
+    <tr>
+      <td><code>format</code></td>
+      <td>No</td>
+      <td>Set to <code>csv</code> for a CSV download. Omit it for JSON.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>
+  Malformed or out-of-range coordinates, and unknown community IDs, return HTTP
+  400. Points south of the coverage return HTTP 422, as do unsupported query
+  parameters or values. If the data server cannot be reached, the endpoint
+  returns HTTP 502.
+</p>
+{% endblock %} {% block output %}
+<h4>Point query</h4>
+
+<p>
+  Every response has the same structure, whatever the location: all statistics
+  are present, and each statistic always has the same period keys. Where there
+  is no value, the key is still present with <code>null</code>. For example,
+  snowpack loads are <code>null</code> over the ocean, and the shortest time to
+  frostbite is <code>null</code> in a month that is never cold enough for
+  frostbite. <code>metadata.community</code> is <code>null</code> unless the
+  request included <code>?community=</code>. Numbers are rounded to two
+  decimal places.
+</p>
+
+<p>Results from point queries will look like this (three statistics shown):</p>
+
+<pre>
+{
+  "metadata": {
+    "community": {"id": "AK124", "name": "Fairbanks"},
+    "lat": 64.8378,
+    "lon": -147.716,
+    "citation": "Affleck, R. T., M. L. Michaels, ... ERDC/CRREL TR-26-5. ..."
+  },
+  "data": {
+    "t2_min": {
+      "description": "Record low air temperature",
+      "units": "degF",
+      "values": {
+        "season": -55.52,
+        "oct": -29.06,
+        "nov": -42.79,
+        "dec": -51.63,
+        "jan": -54.04,
+        "feb": -55.52,
+        "mar": -37.04
+      }
+    },
+    "atp_zone_design": {
+      "description": "ATP cold zone, design",
+      "units": null,
+      "values": {"season": "5A"}
+    },
+    "verdict_T3b": {
+      "description": "Verdict: Wheeled 4x4 or greater (15 in)",
+      "units": null,
+      "values": {
+        "season": "NO",
+        "oct": "OK",
+        "nov": "NO",
+        "dec": "NO",
+        "jan": "NO",
+        "feb": "NO",
+        "mar": "NO"
+      }
+    },
+    ...
+  }
+}
+</pre>
+
+<p>The above output is structured like this:</p>
+
+<pre>
+{
+  "metadata": {
+    "community": &lt;{"id", "name"} of the requested community, or null&gt;,
+    "lat": &lt;requested latitude&gt;,
+    "lon": &lt;requested longitude&gt;,
+    "citation": &lt;dataset citation&gt;
+  },
+  "data": {
+    &lt;statistic ID&gt;: {
+      "description": &lt;short description&gt;,
+      "units": &lt;units, or null for labelled statistics&gt;,
+      "values": {
+        &lt;period&gt;: &lt;value, label, or null&gt;,
+        ...
+      }
+    },
+    ...
+  }
+}
+</pre>
+
+<h4>CSV output</h4>
+
+<p>
+  Append <code>?format=csv</code> to the point URL to download the same values
+  as a table with one row per statistic. The columns are
+  <code>stat_id</code>, <code>description</code>, <code>units</code>, and one
+  column per period (<code>season</code>, <code>oct</code> &hellip;
+  <code>mar</code>). Blank cells mean no data. The lines at the top, starting
+  with <code>#</code>, give the location and citation.
+</p>
+{% endblock %} {% block source_data %}
+<table>
+  <thead>
+    <tr>
+      <th>Metadata &amp; source data access</th>
+      <th>Citation</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        AZCOT statistics computed from hourly ERA5 reanalysis (1991&ndash;2020)
+        and ERA5-Land snow depth, as described in ERDC/CRREL TR-26-5. Processed
+        by the Scenarios Network for Alaska and Arctic Planning (SNAP),
+        University of Alaska Fairbanks.
+      </td>
+      <td>
+        Affleck, R. T., M. L. Michaels, B. Hoch, E. P. Barrett, J. N. Williams,
+        Z. J. Zody, P. Toebben, and M. E. Hefner. 2026. Arctic and Subarctic
+        Zonal Characterization and Operational Thresholding (AZCOT). ERDC/CRREL
+        TR-26-5. Hanover, NH: US Army Engineer Research and Development Center,
+        Cold Regions Research and Engineering Laboratory.
+      </td>
+    </tr>
+  </tbody>
+</table>
+{% endblock %}
